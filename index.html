@@ -6,35 +6,40 @@
 <title>SkillBridge — Where Student Talent Meets Business Growth</title>
 <link rel="icon" href="assets/skillBridge logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- HEADER / NAV -->
   <header>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary Navigation">
       <a href="#top" class="brand">
         <img src="assets/skillBridge logo.webp" alt="SkillBridge logo" class="brand-logo">
         <span class="brand-name">SkillBridge</span>
       </a>
       <ul class="nav-links">
+        <li><a href="#top">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#packages">Packages</a></li>
         <li><a href="#skills">Individual Skills</a></li>
-        <li><a href="#how">How it works</a></li>
+        <li><a href="#learning-hub">Learning Hub</a></li>
+        <li><a href="#how">How It Works</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="#contact" class="btn btn-primary">Get Started</a>
+      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Get Started</a>
     </nav>
   </header>
 
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" data-aos="fade-up">
       <div class="hero-text">
-        <span class="pill">A Student-Powered Business Growth Platform</span>
+        <span class="pill"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> A Student-Powered Business Growth Platform</span>
         <h1>Where Student Talent Meets Business Growth.</h1>
         <p>We connect small businesses with verified college student teams through complete, industry-specific growth packages — one business, multiple skills, one team.</p>
         <div class="hero-ctas">
@@ -48,15 +53,15 @@
     </section>
 
     <!-- CORE IDEA -->
-    <section id="about" class="formula">
+    <section id="about" class="formula" data-aos="fade-up">
       <p class="eyebrow">Our Core Idea</p>
       <h2>One Business + Multiple Skills + One Student Team = One Complete Growth Project</h2>
     </section>
 
     <!-- PACKAGES -->
-    <section id="packages" class="packages">
+    <section id="packages" class="packages" data-aos="fade-up">
       <div class="section-head">
-        <span class="pill">Growth Packages</span>
+        <span class="pill"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Growth Packages</span>
         <h2>Complete packages, not isolated freelancers</h2>
         <p>Each package is delivered end-to-end by a multidisciplinary student team.</p>
       </div>
@@ -64,9 +69,9 @@
     </section>
 
     <!-- INDIVIDUAL SKILLS -->
-    <section id="skills" class="skills">
+    <section id="skills" class="skills" data-aos="fade-up">
       <div class="section-head">
-        <span class="pill">Individual Skills</span>
+        <span class="pill"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Individual Skills</span>
         <h2>Or hire just the skill you need</h2>
         <p>Prefer a single student over a full team? Hire by skill, one service at a time.</p>
       </div>
@@ -74,8 +79,66 @@
       <a href="#contact" class="btn btn-outline center-btn">Browse individual skills</a>
     </section>
 
+    <!-- SKILLBRIDGE LEARNING HUB -->
+    <section id="learning-hub" class="learning-hub" aria-labelledby="learning-hub-heading" data-aos="fade-up">
+      <div class="section-head">
+        <span class="pill"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> SkillBridge Learning Hub</span>
+        <h2 id="learning-hub-heading">SkillBridge Learning Hub</h2>
+        <p class="learning-subtitle"><strong>Learn in-demand skills. Build real projects. Turn your knowledge into opportunities.</strong></p>
+        <p>Access curated free YouTube learning resources to build practical skills, practice with real-world briefs, and prepare to work with businesses through SkillBridge.</p>
+        <div class="learning-journey" aria-label="Learning Journey">
+          <span>Learn</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span>Practice</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span>Build Portfolio</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span>Work on Projects</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span>Earn</span>
+        </div>
+      </div>
+
+      <div class="learning-controls">
+        <div class="search-field">
+          <label for="course-search" class="sr-only">Search courses by title or skill</label>
+          <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input id="course-search" type="search" placeholder="Search courses, tools, or skills...">
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter courses by category">
+          <button type="button" class="filter-chip active" data-category="All">All Categories</button>
+          <button type="button" class="filter-chip" data-category="Web Development">Web Development</button>
+          <button type="button" class="filter-chip" data-category="Graphic Design">Graphic Design</button>
+          <button type="button" class="filter-chip" data-category="Video Editing">Video Editing</button>
+          <button type="button" class="filter-chip" data-category="Content Writing">Content Writing</button>
+          <button type="button" class="filter-chip" data-category="Digital Marketing">Digital Marketing</button>
+          <button type="button" class="filter-chip" data-category="AI & Automation">AI &amp; Automation</button>
+        </div>
+      </div>
+
+      <div class="course-grid" id="courses-grid" aria-live="polite"><!-- JS injects course cards --></div>
+
+      <div class="learning-hub-footer">
+        <button type="button" id="view-all-courses-btn" class="btn btn-outline">View All Courses</button>
+        <p class="learning-disclaimer">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          External learning notice: Courses listed in the SkillBridge Learning Hub are free third-party YouTube resources created by independent educators and channels — they are not created, owned, or certified by SkillBridge.
+        </p>
+      </div>
+
+      <div class="learn-work-cta" data-aos="fade-up">
+        <span class="pill"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Learn &rarr; Earn &rarr; Grow</span>
+        <h3>Learn Today. Work Tomorrow.</h3>
+        <p>Learning is just the beginning. Once you develop your skills, explore SkillBridge opportunities and work with businesses on real projects.</p>
+        <div class="cta-buttons">
+          <a href="#skills" class="btn btn-primary">Explore Individual Skills</a>
+          <a href="#packages" class="btn btn-outline">Explore Growth Packages</a>
+        </div>
+      </div>
+    </section>
+
     <!-- HOW IT WORKS -->
-    <section id="how" class="how">
+    <section id="how" class="how" data-aos="fade-up">
       <h2>How SkillBridge works</h2>
       <div class="steps-grid">
         <div class="step">
@@ -102,7 +165,7 @@
     </section>
 
     <!-- CONTACT / CTA -->
-    <section id="contact" class="cta">
+    <section id="contact" class="cta" data-aos="fade-up">
       <h2>Ready to grow with student talent?</h2>
       <p>Register your business or join as a verified student to get started.</p>
       <div class="cta-buttons">
@@ -123,6 +186,7 @@
     <span class="footer-copy">&copy; <span id="year"></span> SkillBridge</span>
   </footer>
 
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>
